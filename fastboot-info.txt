@@ -1,0 +1,36 @@
+# fastboot-info for vegas26 (moto g power 2026), used by `fastboot flashall`.
+#
+# The Motorola bootloader (LK) runs "Preflash validation" when flashing
+# boot, init_boot, vendor_boot and logo: it rejects an image whose hash does
+# not match the installed vbmeta. vbmeta is therefore written first and the
+# bootloader is reloaded (`reboot bootloader`) so it re-reads it; after that
+# this build's boot/init_boot/vendor_boot match the vbmeta and are accepted.
+# They are written in the bootloader, not in fastbootd, because the stock
+# fastbootd does not expose init_boot ("Invalid partition"); only the bootloader
+# (and this build's own fastbootd, used later for a modified Magisk init_boot)
+# can write it.
+#
+# vendor_boot must come from this build: the stock one requires system_dlkm at
+# first stage mount, which this build's super does not contain, and the device
+# boot-loops before the boot animation.
+#
+# `-w` erases userdata and metadata; on the first boot Android formats and
+# encrypts them itself (about 5 minutes). Coming from stock this is required.
+# flash-vegas26.sh does the same steps with checks.
+version 1
+flash dtbo
+flash --apply-vbmeta vbmeta
+flash vbmeta_system
+reboot bootloader
+flash boot
+flash init_boot
+flash vendor_boot
+reboot fastboot
+update-super
+flash system
+flash system_ext
+flash vendor
+flash vendor_dlkm
+flash product
+if-wipe erase userdata
+if-wipe erase metadata

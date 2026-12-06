@@ -1,0 +1,7 @@
+# ROM images are distributed as release assets, not tracked in git.
+*.img
+*.img.xz
+# Working output created by the installer.
+logs/
+backups/
+magisk/
