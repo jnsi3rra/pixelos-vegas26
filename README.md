@@ -84,9 +84,13 @@ modem, or IMEI partitions.
 
 ## Download
 
-The ROM images (`*.img.xz`, ~2&nbsp;GB) are **not stored in this repository**. Download them
-from the [**Releases**](../../releases) page and drop every file into this folder, next to
-`flash-vegas26.sh`. The script unpacks and verifies them itself.
+**One file:** download [`pixelos17-vegas26-20261205.zip`](../../releases/latest) (~2&nbsp;GB) from the
+latest release and unzip it. The folder inside has the installer, this guide and every image; run
+`./flash-vegas26.sh` from it.
+
+The images are **not stored in this repository**. If you cloned it instead, download the separate
+`*.img.xz` files from the same release into this folder, next to `flash-vegas26.sh`. The script unpacks
+and verifies them itself (unpacking needs about 1&nbsp;GB of free RAM).
 
 ---
 

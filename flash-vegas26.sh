@@ -208,7 +208,7 @@ for f in $LK_IMAGES $BOOT_IMAGES $LOGICAL super_empty; do
     if [ ! -s "$f.img" ] && [ -s "$f.img.xz" ]; then
         need xz "Install xz-utils to unpack $f.img.xz."
         info "Unpacking $f.img.xz"
-        xz -dk "$f.img.xz" || die "could not unpack $f.img.xz (disk full?)"
+        xz -dk "$f.img.xz" || die "could not unpack $f.img.xz (disk full, or less than 1 GB of free RAM?)"
     fi
     [ -s "$f.img" ] || die "$f.img is missing next to this script"
 done
